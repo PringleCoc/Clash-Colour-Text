@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14"><meta name="description" content="Pringle Clash Lab — create colourful Clash of Clans chat text.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Pringle Clash Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#090b14;--line:#29324a;--muted:#a4aec4;--white:#f5f7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#30205a 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#123d54 0,transparent 32%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(760px,100% - 28px);margin:auto;padding:34px 0 54px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#a855f7,#06b6d4);display:grid;place-items:center;font-weight:1000;font-size:23px}.eyebrow{color:#c4b5fd;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}.brand h1{font-size:19px;margin:0}.hero h2{font-size:clamp(30px,7vw,48px);line-height:1.05;margin:0 0 10px;letter-spacing:-.04em}.hero h2 span{background:linear-gradient(90deg,#c084fc,#67e8f9);color:transparent;background-clip:text}.hero p{color:var(--muted);margin:0 0 25px}.panel{background:#111625ed;border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 18px 55px #0004}.tabs{display:flex;gap:8px;margin-bottom:18px}.tab,button{border:1px solid var(--line);background:#1a2032;color:var(--white);border-radius:12px;padding:11px 15px;font:700 14px system-ui;cursor:pointer}.tab.active{background:linear-gradient(110deg,#7138c9,#087e9a);border-color:transparent}.fieldlabel{display:block;color:#c7d0e4;font-size:13px;font-weight:700;margin:14px 0 8px}textarea{width:100%;min-height:112px;resize:vertical;background:#090e1b;color:white;border:1px solid #303a54;border-radius:13px;padding:14px;font:16px/1.5 system-ui;outline:none}textarea:focus{border-color:#9b7cf6;box-shadow:0 0 0 3px #8b5cf622}.colors{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}.swatch{height:40px;border-radius:12px;border:2px solid #ffffff30;cursor:pointer}.swatch.selected{outline:3px solid white;outline-offset:2px}.preview{min-height:55px;padding:15px;border-radius:13px;background:#090e1b;border:1px solid #303a54;overflow-wrap:anywhere;font-weight:700}.output{font:13px/1.5 ui-monospace,monospace;color:#b9c7e8;overflow-wrap:anywhere;white-space:pre-wrap}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.primary{background:linear-gradient(110deg,#8b5cf6,#0891b2);border:0}.hint,.small{color:var(--muted);font-size:12px}.footer{text-align:center;color:#75809a;font-size:12px;margin-top:25px}
+@media(max-width:480px){main{padding-top:25px}.panel{padding:15px}.colors{gap:7px}.swatch{height:34px}.tabs button{flex:1;padding:10px 7px}}
+</style>
+</head>
+<body><main>
+<header class="brand"><div class="logo">P</div><div><div class="eyebrow">PRINGLE PRESENTS</div><h1>CLASH LAB</h1></div></header>
+<section class="hero"><h2>Make your chat <span>stand out.</span></h2><p>Pick a colour, type your message, copy the code and try it in Clash.</p></section>
+<section class="panel">
+<div class="tabs"><button class="tab active" id="solidTab">Solid colour</button><button class="tab" id="rainbowTab">Rainbow</button></div>
+<label class="fieldlabel" for="message">Your message</label><textarea id="message" maxlength="250" placeholder="Type something legendary...">Hello, Clash!</textarea>
+<div id="paletteWrap"><span class="fieldlabel">Choose a colour</span><div class="colors" id="colors"></div></div>
+<div class="fieldlabel">Live preview</div><div class="preview" id="preview">Hello, Clash!</div>
+<div class="fieldlabel">Clash code</div><div class="preview output" id="output"></div>
+<div class="actions"><button class="primary" id="copy">Copy code</button><button id="clear">Clear</button></div>
+<p class="hint" id="hint">Solid mode wraps your whole message in one colour tag. Test in-game to confirm support.</p>
+</section>
+<p class="footer">PRINGLE CLASH LAB · Fan-made community tool · Not affiliated with Supercell</p>
+</main>
+<script>
+const palette=[['Blue',4,'#35a7ff'],['Red',5,'#ff4b55'],['Pink',6,'#ff69b4'],['Yellow',7,'#ffd43b'],['Green',8,'#45d483'],['Purple',9,'#b78cff'],['Orange',10,'#ff9638']];
+let mode='solid',chosen=4;const msg=document.querySelector('#message'),preview=document.querySelector('#preview'),output=document.querySelector('#output'),colors=document.querySelector('#colors'),hint=document.querySelector('#hint');
+palette.forEach(([name,id,color])=>{const b=document.createElement('button');b.className='swatch';b.title=name;b.style.background=color;b.setAttribute('aria-label',name);b.onclick=()=>{chosen=id;draw()};b.dataset.id=id;colors.append(b)});
+function makeCode(){const s=msg.value;if(mode==='solid')return '<c'+chosen+'>'+s+'</c>';return [...s].map((ch,i)=>'<c'+palette[i%palette.length][1]+'>'+ch+'</c>').join('')}
+function draw(){document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('selected',Number(b.dataset.id)===chosen));preview.textContent=msg.value||'Your preview appears here';if(mode==='solid')preview.style.color=palette.find(x=>x[1]===chosen)[2];else{preview.innerHTML='';[...msg.value].forEach((ch,i)=>{const span=document.createElement('span');span.textContent=ch;span.style.color=palette[i%palette.length][2];preview.append(span)})}output.textContent=makeCode();hint.textContent=mode==='solid'?'One colour tag wraps the entire message.':'Rainbow mode applies a colour tag to each character. Experimental — in-game support may vary.'}
+function setMode(next){mode=next;document.querySelector('#solidTab').classList.toggle('active',mode==='solid');document.querySelector('#rainbowTab').classList.toggle('active',mode==='rainbow');document.querySelector('#paletteWrap').style.display=mode==='solid'?'block':'none';draw()}
+document.querySelector('#solidTab').onclick=()=>setMode('solid');document.querySelector('#rainbowTab').onclick=()=>setMode('rainbow');msg.addEventListener('input',draw);document.querySelector('#clear').onclick=()=>{msg.value='';draw()};document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(makeCode());document.querySelector('#copy').textContent='Copied!';setTimeout(()=>document.querySelector('#copy').textContent='Copy code',1400)}catch(e){hint.textContent='Copy was blocked by your browser. Select the code above and copy it manually.'}};draw();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
