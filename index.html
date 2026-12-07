@@ -1,208 +1,70 @@
-
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b14">
-<meta name="description" content="Pringle Clash Lab - colourful Clash chat text generator.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14"><meta name="description" content="Pringle Clash Lab — colourful Clash chat text studio.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Pringle Clash Lab</title>
 <style>
-:root{color-scheme:dark;--bg:#090b14;--panel:#131a2b;--line:#303b55;--muted:#a4aec4;--white:#f5f7ff}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 10% 0%,#48216c 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#07546a 0,transparent 35%),var(--bg);color:var(--white);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
-main{width:min(760px,100% - 28px);margin:auto;padding:30px 0 50px}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}
-.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#a855f7,#06b6d4);display:grid;place-items:center;font-weight:1000;font-size:24px}
-.eyebrow{color:#c4b5fd;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}
-.brand h1{font-size:20px;margin:0}
-.hero h2{font-size:clamp(32px,7vw,49px);line-height:1.05;margin:0 0 10px;letter-spacing:-.04em}
-.hero h2 span{background:linear-gradient(90deg,#c084fc,#67e8f9);color:transparent;background-clip:text}
-.hero p{color:var(--muted);margin:0 0 24px}
-.panel{background:#111625ed;border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 18px 55px #0005}
-.tabs,.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-button{border:1px solid var(--line);background:#1a2032;color:var(--white);border-radius:12px;padding:11px 15px;font:700 14px system-ui;cursor:pointer}
-button:active{transform:scale(.97)}
-.tab.active,.preset.active{background:linear-gradient(110deg,#7138c9,#087e9a);border-color:transparent}
-.fieldlabel{display:block;color:#c7d0e4;font-size:13px;font-weight:800;margin:16px 0 9px}
-textarea{width:100%;min-height:112px;resize:vertical;background:#090e1b;color:white;border:1px solid #303a54;border-radius:13px;padding:14px;font:16px/1.5 system-ui;outline:none}
-textarea:focus{border-color:#9b7cf6;box-shadow:0 0 0 3px #8b5cf622}
-.colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:12px}
-.swatch{height:68px;border-radius:14px;border:2px solid #ffffff35;display:flex;align-items:end;justify-content:center;padding:7px;color:white;text-shadow:0 1px 5px #000;font-size:12px}
-.swatch.selected{outline:3px solid white;outline-offset:2px}
-.custom{display:flex;align-items:center;gap:14px;background:#0b1120;border:1px solid var(--line);padding:13px;border-radius:14px;margin-top:14px}
-.custom input{width:48px;height:42px;border:0;background:none;cursor:pointer}
-.custom strong{display:block;font-size:13px}
-.custom small,.hint{color:var(--muted);font-size:12px}
-.preview{min-height:55px;padding:15px;border-radius:13px;background:#090e1b;border:1px solid #303a54;overflow-wrap:anywhere;font-weight:800}
-.output{font:13px/1.6 ui-monospace,monospace;color:#c6d2ef;white-space:pre-wrap}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.primary{background:linear-gradient(110deg,#8b5cf6,#0891b2);border:0}
-.footer{text-align:center;color:#75809a;font-size:12px;margin-top:25px}
-@media(max-width:480px){main{padding-top:22px}.panel{padding:15px}.tabs button{flex:1}.colors{grid-template-columns:repeat(3,1fr)}}
+:root{color-scheme:dark;--bg:#080b14;--panel:#111827;--line:#29354e;--muted:#a5b1c9;--white:#f7f8ff;--purple:#a78bfa;--cyan:#67e8f9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#51208080,transparent 38%),radial-gradient(ellipse at 92% 18%,#007b9180,transparent 34%),var(--bg);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(820px,100% - 28px);margin:auto;padding:28px 0 48px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:34px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#9333ea,#06b6d4);display:grid;place-items:center;font-size:25px;font-weight:1000;box-shadow:0 8px 30px #8b5cf655}.eyebrow{color:#c4b5fd;font-size:10px;letter-spacing:.2em;font-weight:900}.brand h1{font-size:19px;letter-spacing:.08em;margin:0}
+.hero{margin-bottom:24px}.hero h2{font-size:clamp(34px,7vw,54px);line-height:1.02;letter-spacing:-.05em;margin:0 0 12px}.gradient{background:linear-gradient(90deg,#d8b4fe,#67e8f9,#a7f3d0);color:transparent;background-clip:text}.hero p{color:var(--muted);margin:0}
+.panel{background:linear-gradient(145deg,#151d30f5,#0e1422f5);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,4vw,24px);box-shadow:0 22px 70px #0007}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px}.tabs button,.btn{border:1px solid var(--line);background:#1b263b;color:var(--white);border-radius:13px;padding:12px 14px;font:750 14px system-ui;cursor:pointer}.tabs button.active{background:linear-gradient(110deg,#7138c9,#087e9a);border-color:transparent;box-shadow:0 6px 24px #6d28d955}
+.label{display:block;color:#d2daeb;font-size:11px;font-weight:900;letter-spacing:.12em;margin:18px 0 9px}
+textarea{width:100%;min-height:110px;resize:vertical;background:#080e1b;color:white;border:1px solid #33415e;border-radius:15px;padding:14px;font:16px/1.5 system-ui;outline:none}textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa22}
+.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:11px}.swatch{height:65px;border-radius:14px;border:2px solid #ffffff35;display:flex;align-items:end;justify-content:center;padding:7px;color:#fff;text-shadow:0 1px 5px #000;font-size:12px;font-weight:850;cursor:pointer}.swatch.selected{outline:3px solid white;outline-offset:2px}
+.custom{display:flex;align-items:center;gap:12px;background:#0a1120;border:1px solid var(--line);padding:12px;border-radius:15px;margin-top:14px}.custom input{width:48px;height:42px;border:0;background:none;cursor:pointer}.custom strong{display:block;font-size:13px}.subtle,.hint{font-size:12px;color:var(--muted)}
+.rainbow-tools{display:none;background:#0a1120;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:18px}.rainbow-tools.show{display:block}.set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.set-btn{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:#131d30;color:var(--white);border-radius:12px;padding:10px;font-weight:750;cursor:pointer}.set-btn.active{border-color:#c4b5fd;background:#292044}.spectrum{display:flex;flex:0 0 52px;height:22px;border-radius:7px;overflow:hidden}.spectrum i{flex:1}.tool-actions,.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.tool-actions .btn,.actions .btn{flex:1}.btn.primary{background:linear-gradient(110deg,#8b5cf6,#0891b2);border:0}.btn:active,.swatch:active{transform:scale(.98)}
+.preview{min-height:58px;padding:16px;border-radius:15px;background:#080e1b;border:1px solid #33415e;overflow-wrap:anywhere;font-size:18px;font-weight:850}.output{font:13px/1.65 ui-monospace,monospace;color:#c8d5f0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}.hint{margin:10px 0 0}.footer{text-align:center;color:#77839d;font-size:11px;margin-top:24px}
+@media(max-width:480px){main{padding-top:20px}.set-grid{grid-template-columns:1fr 1fr}.palette{grid-template-columns:repeat(3,1fr)}.swatch{height:58px}}
 </style>
 </head>
-<body>
-<main>
-<header class="brand">
-<div class="logo">P</div>
-<div><div class="eyebrow">PRINGLE PRESENTS</div><h1>CLASH LAB</h1></div>
-</header>
-
-<section class="hero">
-<h2>Make your chat <span>stand out.</span></h2>
-<p>Your colours. Your message. Your Clash style.</p>
-</section>
-
+<body><main>
+<header class="brand"><div class="logo">P</div><div><div class="eyebrow">PRINGLE PRESENTS</div><h1>CLASH LAB</h1></div></header>
+<section class="hero"><h2>Make your chat <span class="gradient">stand out.</span></h2><p>A colourful little studio for your Clash messages.</p></section>
 <section class="panel">
-<div class="tabs">
-<button class="tab active" id="solidTab">Solid colour</button>
-<button class="tab" id="rainbowTab">Rainbow 🌈</button>
-</div>
-
-<label class="fieldlabel" for="message">YOUR MESSAGE</label>
-<textarea id="message" maxlength="250" placeholder="Type something legendary...">Hello, Clash!</textarea>
-
-<div id="paletteWrap">
-<span class="fieldlabel">CHOOSE YOUR COLOUR</span>
-<div class="colors" id="colors"></div>
-
-<div class="custom">
-<input id="customColor" type="color" value="#35a7ff" aria-label="Custom preview colour">
-<div><strong>Custom colour playground 🎨</strong><small>Experiment with any shade in your preview.</small></div>
-</div>
-<p class="hint">The custom picker changes the preview only. Clash code uses the selected supported colour tag.</p>
-</div>
-
-<div class="fieldlabel">LIVE PREVIEW</div>
-<div class="preview" id="preview"></div>
-
-<div class="fieldlabel">YOUR CLASH CODE</div>
-<div class="preview output" id="output"></div>
-
-<div class="actions">
-<button class="primary" id="copy">📋 Copy code</button>
-<button id="clear">Clear</button>
-</div>
+<div class="tabs"><button class="active" id="solidTab">🎨 Solid colour</button><button id="rainbowTab">🌈 Rainbow studio</button></div>
+<label class="label" for="message">YOUR MESSAGE</label><textarea id="message" maxlength="250" placeholder="Type something legendary...">Hello, Clash!</textarea>
+<div id="paletteWrap"><span class="label">CHOOSE A COLOUR</span><div class="palette" id="colors"></div>
+<div class="custom"><input id="customColor" type="color" value="#35a7ff" aria-label="Choose custom preview colour"><div><strong>Custom colour playground</strong><div class="subtle">Try any shade in your preview. Custom hex colours are preview-only.</div></div></div></div>
+<div class="rainbow-tools" id="rainbowTools"><span class="label" style="margin-top:0">CHOOSE YOUR RAINBOW SET</span><div class="set-grid" id="rainbowSets"></div><div class="tool-actions"><button class="btn" id="randomSet">🎲 Surprise me</button><button class="btn" id="reverseSet">⇄ Reverse colours</button></div><p class="hint">Each set rearranges the seven available colour tags. Rainbow formatting is experimental; test it in-game.</p></div>
+<span class="label">LIVE PREVIEW</span><div class="preview" id="preview"></div>
+<span class="label">YOUR CLASH CODE</span><div class="preview output" id="output"></div>
+<div class="actions"><button class="btn primary" id="copy">📋 Copy code</button><button class="btn" id="clear">Clear message</button></div>
 <p class="hint" id="hint">Choose a colour and create your message.</p>
 </section>
-
 <p class="footer">PRINGLE CLASH LAB · Fan-made community tool · Not affiliated with Supercell</p>
 </main>
-
 <script>
-const palette=[
-['Blue',4,'#35a7ff'],
-['Red',5,'#ff4b55'],
-['Pink',6,'#ff69b4'],
-['Yellow',7,'#ffd43b'],
-['Green',8,'#45d483'],
-['Purple',9,'#b78cff'],
-['Orange',10,'#ff9638']
+const palette=[['Blue',4,'#35a7ff'],['Red',5,'#ff4b55'],['Pink',6,'#ff69b4'],['Yellow',7,'#ffd43b'],['Green',8,'#45d483'],['Purple',9,'#b78cff'],['Orange',10,'#ff9638']];
+const sets=[
+{name:'Classic',ids:[5,10,7,8,4,9,6]},
+{name:'Neon',ids:[8,4,9,6,5,10,7]},
+{name:'Sunset',ids:[5,10,6,7,9,4,8]},
+{name:'Ice',ids:[4,9,6,7,8,10,5]},
+{name:'Toxic',ids:[7,8,4,6,10,5,9]},
+{name:'Royal',ids:[9,6,4,5,10,7,8]},
+{name:'Candy',ids:[6,7,5,9,4,8,10]},
+{name:'Fire',ids:[5,10,7,6,9,8,4]}
 ];
-
-let mode='solid';
-let chosen=4;
-let customPreview=null;
-
-const msg=document.querySelector('#message');
-const preview=document.querySelector('#preview');
-const output=document.querySelector('#output');
-const colors=document.querySelector('#colors');
-const hint=document.querySelector('#hint');
-
-palette.forEach(([name,id,color])=>{
-const b=document.createElement('button');
-b.className='swatch';
-b.textContent=name;
-b.title=name+' (c'+id+')';
-b.style.background=color;
-b.dataset.id=id;
-b.onclick=()=>{
-chosen=id;
-customPreview=null;
-document.querySelector('#customColor').value=color;
-draw();
-};
-colors.append(b);
-});
-
-function makeCode(){
-const s=msg.value;
-if(mode==='solid')return '<c'+chosen+'>'+s+'</c>';
-return [...s].map((ch,i)=>
-'<c'+palette[i%palette.length][1]+'>'+ch+'</c>'
-).join('');
-}
-
-function draw(){
-document.querySelectorAll('.swatch').forEach(b=>
-b.classList.toggle('selected',Number(b.dataset.id)===chosen)
-);
-
-if(mode==='solid'){
-preview.textContent=msg.value||'Your preview appears here';
-preview.style.color=customPreview||palette.find(x=>x[1]===chosen)[2];
-}else{
-preview.innerHTML='';
-[...msg.value].forEach((ch,i)=>{
-const span=document.createElement('span');
-span.textContent=ch;
-span.style.color=palette[i%palette.length][2];
-preview.append(span);
-});
-}
-
-output.textContent=makeCode();
-
-hint.textContent=mode==='solid'
-?'One colour tag wraps your entire message.'
-:'Rainbow applies a colour tag to each character. Experimental — in-game support may vary.';
-}
-
-function setMode(next){
-mode=next;
-document.querySelector('#solidTab').classList.toggle('active',mode==='solid');
-document.querySelector('#rainbowTab').classList.toggle('active',mode==='rainbow');
-document.querySelector('#paletteWrap').style.display=mode==='solid'?'block':'none';
-draw();
-}
-
-document.querySelector('#solidTab').onclick=()=>setMode('solid');
-document.querySelector('#rainbowTab').onclick=()=>setMode('rainbow');
-
-document.querySelector('#customColor').addEventListener('input',e=>{
-customPreview=e.target.value;
-draw();
-});
-
-msg.addEventListener('input',draw);
-
-document.querySelector('#clear').onclick=()=>{
-msg.value='';
-draw();
-};
-
-document.querySelector('#copy').onclick=async()=>{
-try{
-await navigator.clipboard.writeText(makeCode());
-const b=document.querySelector('#copy');
-b.textContent='Copied! ✓';
-setTimeout(()=>b.textContent='📋 Copy code',1500);
-}catch(e){
-hint.textContent='Copy was blocked. Select the code above and copy it manually.';
-}
-};
-
-draw();
-
-if('serviceWorker' in navigator){
-window.addEventListener('load',()=>{
-navigator.serviceWorker.register('./sw.js').catch(()=>{});
-});
-}
-</script>
-</body>
-</html>
+let mode='solid',chosen=4,customPreview=null,activeSet=0,reversed=false;
+const $=s=>document.querySelector(s),msg=$('#message'),preview=$('#preview'),output=$('#output'),hint=$('#hint');
+function colorFor(id){return palette.find(p=>p[1]===id)[2]}
+function idsNow(){const a=[...sets[activeSet].ids];return reversed?a.reverse():a}
+palette.forEach(([name,id,color])=>{const b=document.createElement('button');b.className='swatch';b.textContent=name;b.title=name+' (c'+id+')';b.style.background=color;b.dataset.id=id;b.onclick=()=>{chosen=id;customPreview=null;$('#customColor').value=color;draw()};$('#colors').append(b)});
+function renderSets(){const root=$('#rainbowSets');root.innerHTML='';sets.forEach((set,i)=>{const b=document.createElement('button');b.className='set-btn'+(i===activeSet?' active':'');const strip=document.createElement('span');strip.className='spectrum';set.ids.forEach(id=>{const sw=document.createElement('i');sw.style.background=colorFor(id);strip.append(sw)});const name=document.createElement('span');name.textContent=set.name;b.append(strip,name);b.onclick=()=>{activeSet=i;reversed=false;renderSets();draw()};root.append(b)})}
+function makeCode(){const value=msg.value;if(mode==='solid')return '<c'+chosen+'>'+value+'</c>';const ids=idsNow();return [...value].map((ch,i)=>'<c'+ids[i%ids.length]+'>'+ch+'</c>').join('')}
+function draw(){document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('selected',Number(b.dataset.id)===chosen));if(mode==='solid'){preview.textContent=msg.value||'Your preview appears here';preview.style.color=customPreview||colorFor(chosen)}else{preview.innerHTML='';const ids=idsNow();[...msg.value].forEach((ch,i)=>{const span=document.createElement('span');span.textContent=ch;span.style.color=colorFor(ids[i%ids.length]);preview.append(span)})}output.textContent=makeCode();hint.textContent=mode==='solid'?'One colour tag wraps your entire message.':'Rainbow set: '+sets[activeSet].name+(reversed?' · reversed':'')+'. In-game support may vary.'}
+function setMode(next){mode=next;$('#solidTab').classList.toggle('active',mode==='solid');$('#rainbowTab').classList.toggle('active',mode==='rainbow');$('#paletteWrap').style.display=mode==='solid'?'block':'none';$('#rainbowTools').classList.toggle('show',mode==='rainbow');draw()}
+$('#solidTab').onclick=()=>setMode('solid');$('#rainbowTab').onclick=()=>setMode('rainbow');
+$('#randomSet').onclick=()=>{let n;do{n=Math.floor(Math.random()*sets.length)}while(n===activeSet);activeSet=n;reversed=false;renderSets();draw()};
+$('#reverseSet').onclick=()=>{reversed=!reversed;draw()};
+$('#customColor').addEventListener('input',e=>{customPreview=e.target.value;draw()});
+msg.addEventListener('input',draw);$('#clear').onclick=()=>{msg.value='';draw()};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(makeCode());const b=$('#copy');b.textContent='Copied! ✓';setTimeout(()=>b.textContent='📋 Copy code',1500)}catch(e){hint.textContent='Copy was blocked. Select the code above and copy it manually.'}};
+renderSets();draw();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
