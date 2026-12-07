@@ -15,6 +15,7 @@ main{width:min(820px,100% - 28px);margin:auto;padding:28px 0 48px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:20px}.tabs button,.btn{border:1px solid var(--line);background:#1b263b;color:var(--white);border-radius:13px;padding:12px 14px;font:750 14px system-ui;cursor:pointer}.tabs button.active{background:linear-gradient(110deg,#7138c9,#087e9a);border-color:transparent;box-shadow:0 6px 24px #6d28d955}
 .label{display:block;color:#d2daeb;font-size:11px;font-weight:900;letter-spacing:.12em;margin:18px 0 9px}
 textarea{width:100%;min-height:110px;resize:vertical;background:#080e1b;color:white;border:1px solid #33415e;border-radius:15px;padding:14px;font:16px/1.5 system-ui;outline:none}textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #a78bfa22}
+.counter{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:12px;color:var(--muted)}.counter strong{color:#d8b4fe}.counter.over strong{color:#fb7185}
 .palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:11px}.swatch{height:65px;border-radius:14px;border:2px solid #ffffff35;display:flex;align-items:end;justify-content:center;padding:7px;color:#fff;text-shadow:0 1px 5px #000;font-size:12px;font-weight:850;cursor:pointer}.swatch.selected{outline:3px solid white;outline-offset:2px}
 .custom{display:flex;align-items:center;gap:12px;background:#0a1120;border:1px solid var(--line);padding:12px;border-radius:15px;margin-top:14px}.custom input{width:48px;height:42px;border:0;background:none;cursor:pointer}.custom strong{display:block;font-size:13px}.subtle,.hint{font-size:12px;color:var(--muted)}
 .rainbow-tools{display:none;background:#0a1120;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:18px}.rainbow-tools.show{display:block}.set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.set-btn{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:#131d30;color:var(--white);border-radius:12px;padding:10px;font-weight:750;cursor:pointer}.set-btn.active{border-color:#c4b5fd;background:#292044}.spectrum{display:flex;flex:0 0 52px;height:22px;border-radius:7px;overflow:hidden}.spectrum i{flex:1}.tool-actions,.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.tool-actions .btn,.actions .btn{flex:1}.btn.primary{background:linear-gradient(110deg,#8b5cf6,#0891b2);border:0}.btn:active,.swatch:active{transform:scale(.98)}
@@ -27,10 +28,11 @@ textarea{width:100%;min-height:110px;resize:vertical;background:#080e1b;color:wh
 <section class="hero"><h2>Make your chat <span class="gradient">stand out.</span></h2><p>A colourful little studio for your Clash messages.</p></section>
 <section class="panel">
 <div class="tabs"><button class="active" id="solidTab">🎨 Solid colour</button><button id="rainbowTab">🌈 Rainbow studio</button></div>
-<label class="label" for="message">YOUR MESSAGE</label><textarea id="message" maxlength="250" placeholder="Type something legendary...">Hello, Clash!</textarea>
+<label class="label" for="message">YOUR MESSAGE</label><textarea id="message" placeholder="Type something legendary...">Hello, Clash!</textarea>
+<div class="counter" id="counter"><span>Full Clash code length</span><strong id="count">0 / 100</strong></div>
 <div id="paletteWrap"><span class="label">CHOOSE A COLOUR</span><div class="palette" id="colors"></div>
 <div class="custom"><input id="customColor" type="color" value="#35a7ff" aria-label="Choose custom preview colour"><div><strong>Custom colour playground</strong><div class="subtle">Try any shade in your preview. Custom hex colours are preview-only.</div></div></div></div>
-<div class="rainbow-tools" id="rainbowTools"><span class="label" style="margin-top:0">CHOOSE YOUR RAINBOW SET</span><div class="set-grid" id="rainbowSets"></div><div class="tool-actions"><button class="btn" id="randomSet">🎲 Surprise me</button><button class="btn" id="reverseSet">⇄ Reverse colours</button></div><p class="hint">Each set rearranges the seven available colour tags. Rainbow formatting is experimental; test it in-game.</p></div>
+<div class="rainbow-tools" id="rainbowTools"><span class="label" style="margin-top:0">CHOOSE YOUR RAINBOW SET</span><div class="set-grid" id="rainbowSets"></div><div class="tool-actions"><button class="btn" id="randomSet">🎲 Surprise me</button><button class="btn" id="reverseSet">⇄ Reverse colours</button></div><p class="hint">Each set uses only confirmed Clash colour tags. Rainbow formatting is experimental; test it in-game.</p></div>
 <span class="label">LIVE PREVIEW</span><div class="preview" id="preview"></div>
 <span class="label">YOUR CLASH CODE</span><div class="preview output" id="output"></div>
 <div class="actions"><button class="btn primary" id="copy">📋 Copy code</button><button class="btn" id="clear">Clear message</button></div>
@@ -39,32 +41,34 @@ textarea{width:100%;min-height:110px;resize:vertical;background:#080e1b;color:wh
 <p class="footer">PRINGLE CLASH LAB · Fan-made community tool · Not affiliated with Supercell</p>
 </main>
 <script>
-const palette=[['Blue',4,'#35a7ff'],['Red',5,'#ff4b55'],['Pink',6,'#ff69b4'],['Yellow',7,'#ffd43b'],['Green',8,'#45d483'],['Purple',9,'#b78cff'],['Orange',10,'#ff9638']];
+const palette=[['White',1,'#ffffff'],['Light Red',2,'#ff7777'],['Green',3,'#45d483'],['Blue',4,'#35a7ff'],['Cyan',5,'#38dce8'],['Pink',6,'#ff69b4'],['Yellow',7,'#ffd43b'],['Dark Red',9,'#c62828']];
 const sets=[
-{name:'Classic',ids:[5,10,7,8,4,9,6]},
-{name:'Neon',ids:[8,4,9,6,5,10,7]},
-{name:'Sunset',ids:[5,10,6,7,9,4,8]},
-{name:'Ice',ids:[4,9,6,7,8,10,5]},
-{name:'Toxic',ids:[7,8,4,6,10,5,9]},
-{name:'Royal',ids:[9,6,4,5,10,7,8]},
-{name:'Candy',ids:[6,7,5,9,4,8,10]},
-{name:'Fire',ids:[5,10,7,6,9,8,4]}
+{name:'Classic',ids:[2,5,7,3,4,9,6]},
+{name:'Neon',ids:[3,4,9,6,5,2,7]},
+{name:'Sunset',ids:[2,5,6,7,9,4,3]},
+{name:'Ice',ids:[4,9,6,7,3,2,5]},
+{name:'Toxic',ids:[7,3,4,6,2,5,9]},
+{name:'Royal',ids:[9,6,4,5,2,7,3]},
+{name:'Candy',ids:[6,7,5,9,4,3,2]},
+{name:'Fire',ids:[2,5,7,6,9,3,4]}
 ];
 let mode='solid',chosen=4,customPreview=null,activeSet=0,reversed=false;
 const $=s=>document.querySelector(s),msg=$('#message'),preview=$('#preview'),output=$('#output'),hint=$('#hint');
 function colorFor(id){return palette.find(p=>p[1]===id)[2]}
 function idsNow(){const a=[...sets[activeSet].ids];return reversed?a.reverse():a}
 palette.forEach(([name,id,color])=>{const b=document.createElement('button');b.className='swatch';b.textContent=name;b.title=name+' (c'+id+')';b.style.background=color;b.dataset.id=id;b.onclick=()=>{chosen=id;customPreview=null;$('#customColor').value=color;draw()};$('#colors').append(b)});
-function renderSets(){const root=$('#rainbowSets');root.innerHTML='';sets.forEach((set,i)=>{const b=document.createElement('button');b.className='set-btn'+(i===activeSet?' active':'');const strip=document.createElement('span');strip.className='spectrum';set.ids.forEach(id=>{const sw=document.createElement('i');sw.style.background=colorFor(id);strip.append(sw)});const name=document.createElement('span');name.textContent=set.name;b.append(strip,name);b.onclick=()=>{activeSet=i;reversed=false;renderSets();draw()};root.append(b)})}
-function makeCode(){const value=msg.value;if(mode==='solid')return '<c'+chosen+'>'+value+'</c>';const ids=idsNow();return [...value].map((ch,i)=>'<c'+ids[i%ids.length]+'>'+ch+'</c>').join('')}
-function draw(){document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('selected',Number(b.dataset.id)===chosen));if(mode==='solid'){preview.textContent=msg.value||'Your preview appears here';preview.style.color=customPreview||colorFor(chosen)}else{preview.innerHTML='';const ids=idsNow();[...msg.value].forEach((ch,i)=>{const span=document.createElement('span');span.textContent=ch;span.style.color=colorFor(ids[i%ids.length]);preview.append(span)})}output.textContent=makeCode();hint.textContent=mode==='solid'?'One colour tag wraps your entire message.':'Rainbow set: '+sets[activeSet].name+(reversed?' · reversed':'')+'. In-game support may vary.'}
-function setMode(next){mode=next;$('#solidTab').classList.toggle('active',mode==='solid');$('#rainbowTab').classList.toggle('active',mode==='rainbow');$('#paletteWrap').style.display=mode==='solid'?'block':'none';$('#rainbowTools').classList.toggle('show',mode==='rainbow');draw()}
+function renderSets(){const root=$('#rainbowSets');root.innerHTML='';sets.forEach((set,i)=>{const b=document.createElement('button');b.className='set-btn'+(i===activeSet?' active':'');const strip=document.createElement('span');strip.className='spectrum';set.ids.forEach(id=>{const sw=document.createElement('i');sw.style.background=colorFor(id);strip.append(sw)});const name=document.createElement('span');name.textContent=set.name;b.append(strip,name);b.onclick=()=>{activeSet=i;reversed=false;renderSets();fitMessage();draw()};root.append(b)})}
+function makeCodeFor(value){if(mode==='solid')return '<c'+chosen+'>'+value+'</c>';const ids=idsNow();return [...value].map((ch,i)=>'<c'+ids[i%ids.length]+'>'+ch+'</c>').join('')}
+function makeCode(){return makeCodeFor(msg.value)}
+function fitMessage(){const chars=[...msg.value];while(makeCodeFor(chars.join('')).length>100)chars.pop();const fitted=chars.join('');if(fitted!==msg.value)msg.value=fitted}
+function draw(){const code=makeCode();$('#count').textContent=code.length+' / 100';$('#counter').classList.toggle('over',code.length>100);document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('selected',Number(b.dataset.id)===chosen));if(mode==='solid'){preview.textContent=msg.value||'Your preview appears here';preview.style.color=customPreview||colorFor(chosen)}else{preview.innerHTML='';const ids=idsNow();[...msg.value].forEach((ch,i)=>{const span=document.createElement('span');span.textContent=ch;span.style.color=colorFor(ids[i%ids.length]);preview.append(span)})}output.textContent=code;hint.textContent=mode==='solid'?'One colour tag wraps your entire message.':'Rainbow set: '+sets[activeSet].name+(reversed?' · reversed':'')+'. In-game support may vary.'}
+function setMode(next){mode=next;fitMessage();$('#solidTab').classList.toggle('active',mode==='solid');$('#rainbowTab').classList.toggle('active',mode==='rainbow');$('#paletteWrap').style.display=mode==='solid'?'block':'none';$('#rainbowTools').classList.toggle('show',mode==='rainbow');draw()}
 $('#solidTab').onclick=()=>setMode('solid');$('#rainbowTab').onclick=()=>setMode('rainbow');
-$('#randomSet').onclick=()=>{let n;do{n=Math.floor(Math.random()*sets.length)}while(n===activeSet);activeSet=n;reversed=false;renderSets();draw()};
-$('#reverseSet').onclick=()=>{reversed=!reversed;draw()};
+$('#randomSet').onclick=()=>{let n;do{n=Math.floor(Math.random()*sets.length)}while(n===activeSet);activeSet=n;reversed=false;renderSets();fitMessage();draw()};
+$('#reverseSet').onclick=()=>{reversed=!reversed;fitMessage();draw()};
 $('#customColor').addEventListener('input',e=>{customPreview=e.target.value;draw()});
-msg.addEventListener('input',draw);$('#clear').onclick=()=>{msg.value='';draw()};
+msg.addEventListener('input',()=>{fitMessage();draw()});$('#clear').onclick=()=>{msg.value='';draw()};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(makeCode());const b=$('#copy');b.textContent='Copied! ✓';setTimeout(()=>b.textContent='📋 Copy code',1500)}catch(e){hint.textContent='Copy was blocked. Select the code above and copy it manually.'}};
-renderSets();draw();
+renderSets();fitMessage();draw();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
